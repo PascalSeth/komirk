@@ -2,25 +2,98 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b2d4d;
+  --komirk-navy: #0b2d4d;
+  --komirk-navy-deep: #071d33;
+  --komirk-gold: #c9a23f;
+  --komirk-gold-soft: #f7f1df;
+  --komirk-sky: #1ca3f6;
+  --komirk-mist: #eef3f6;
+  --komirk-card: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy: var(--komirk-navy);
+  --color-navy-deep: var(--komirk-navy-deep);
+  --color-gold: var(--komirk-gold);
+  --color-gold-soft: var(--komirk-gold-soft);
+  --color-sky-accent: var(--komirk-sky);
+  --color-mist: var(--komirk-mist);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.klic-cta-sky {
+  background: linear-gradient(180deg, #49C5FF 0%, #1CA3F6 55%, #118CE0 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(28, 163, 246, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.klic-cta-sky:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 30px -6px rgba(28, 163, 246, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  filter: brightness(1.04);
+}
+
+/* Signature Komirk luminous primary pill CTA */
+.klic-cta-primary {
+  background: linear-gradient(180deg, #164b7a 0%, #0b2d4d 100%);
+  box-shadow:
+    0 10px 26px -6px rgba(11, 45, 77, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.klic-cta-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 30px -6px rgba(11, 45, 77, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  filter: brightness(1.06);
+}
+
+.klic-cta-gold {
+  background: linear-gradient(180deg, #d7b254 0%, #b88e2b 100%);
+  box-shadow:
+    0 10px 24px -6px rgba(201, 162, 63, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.klic-cta-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Frosted glass telemetry card (Berthwise dark overlay refined) */
+.klic-glass-dark {
+  background: rgba(7, 29, 51, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 44px -12px rgba(7, 29, 51, 0.45);
+}
+
+.klic-glass-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(11, 45, 77, 0.08);
+  box-shadow: 0 16px 36px -12px rgba(11, 45, 77, 0.16);
 }
